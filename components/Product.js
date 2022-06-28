@@ -9,7 +9,7 @@ export default function Product({ info }) {
                     <img className="view"
                         onClick={() => router.push(`/product/${info.id}`)}
                         src="https://img.icons8.com/material/344/visible--v1.png" alt="Click to view" />
-                    <img className='tn' src={info.thumbnail} width="auto" height="200px" />
+                    <img className='tn' src={info.thumbnail} width="auto" />
                 </div>
                 {info.title}
                 <span className='price'>${info.price}</span>
@@ -22,6 +22,7 @@ export default function Product({ info }) {
                     position: relative;
                     width: 100%
                     overflow: hidden;
+                    
                 }
                 .product{
                     border-radius: 5px;
@@ -31,31 +32,31 @@ export default function Product({ info }) {
                     padding:0;
                     margin:0;
                 }
-                .product>*{
+                .product > *{
                     padding:0;
                     margin:0;
                     height:max-content;
-                    transition: all 0.1s ease;
+                    transition: all .05s ease !important;
                 }
                
                 .price{
                     color: darkred;
                 }
 
-
+                .tn{
+                    height:200px;
+                    transition: all .05s ease
+                }
                 .view{
                     position: absolute; 
                     cursor: pointer;
-                    display:none;
                     right:0;
                     bottom:0;
-                    width:50px;
+                    width:0px;
                     background-color: white;
                     border-radius: 10% 0 0 0;
+                    transition: all .05s ease
                 }
-            .product .tn{
-                transition: all 0.1s ease-in-out;
-            }
             .product:hover .tn{
                     height: 220px;
             } 
@@ -63,7 +64,7 @@ export default function Product({ info }) {
                     font-size: 1.05em;
             }
             .product:hover .view{
-                    display:initial;
+                    width:40px;
             }
             .product:hover .price{
                 font-size: 1.5em;
