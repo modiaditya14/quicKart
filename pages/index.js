@@ -1,8 +1,8 @@
-import { useState, useId } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import Head from 'next/head'
 import ProductList from '../components/ProductList'
-// import uuidv4 from 'uuid/v4'
+
 
 
 function Header({ title }) {
