@@ -1,4 +1,7 @@
 {
+  "cacheDirectories": [
+    ".next/cache"
+  ],
   "name": "quickart",
   "version": "0.5.0",
   "description": "fastest e-com using React",
