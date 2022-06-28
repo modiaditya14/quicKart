@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model products {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  brand       String
+  category    String
+  description String
+  images      String[]
+  price       Int
+  rating      Float
+  stock       Int
+  thumbnail   String
+  title       String
+}

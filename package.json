@@ -1,6 +1,6 @@
 {
   "name": "quickart",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "fastest e-com using React",
   "main": "index.js",
   "scripts": {
@@ -9,9 +9,13 @@
   "author": "modiaditya14",
   "license": "ISC",
   "dependencies": {
+    "@prisma/client": "^3.15.2",
     "next": "^12.1.6",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "uuid": "^8.3.2"
+  },
+  "devDependencies": {
+    "prisma": "^4.0.0"
   }
 }

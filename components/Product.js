@@ -1,24 +1,73 @@
-import React from 'react'
-
-export default function Product(props) {
+import { React } from 'react'
+import { useRouter } from 'next/router'
+export default function Product({ info }) {
+    const router = useRouter()
     return (
         <>
-            <p>
+            <div className='product'>
+                <div className='pic'>
+                    <img className="view"
+                        onClick={() => router.push(`/product/${info.id}`)}
+                        src="https://img.icons8.com/material/344/visible--v1.png" alt="Click to view" />
+                    <img className='tn' src={info.thumbnail} width="auto" height="200px" />
+                </div>
+                {info.title}
+                <span className='price'>${info.price}</span>
+                {info.description ? <span className='description'>{info.description}</span> : null}
 
-                {props.info.name}
-                <span className='price'>${props.info.price}</span>
-                {props.info.desc ? <span className='desc'>{props.info.desc}</span> : null}
-
-            </p>
+            </div>
             <style jsx>{`
-                p{
-                    border: 1px solid grey;  
-                    display:grid;
-                    width:clamp(max-content,33vw, 100%);
+               
+                .pic{
+                    position: relative;
+                    width: 100%
+                    overflow: hidden;
                 }
+                .product{
+                    border-radius: 5px;
+                    display:flex;
+                    flex-direction: column;
+                    overflow:hidden;
+                    padding:0;
+                    margin:0;
+                }
+                .product>*{
+                    padding:0;
+                    margin:0;
+                    height:max-content;
+                    transition: all 0.1s ease;
+                }
+               
                 .price{
-                    color: red;
+                    color: darkred;
                 }
+
+
+                .view{
+                    position: absolute; 
+                    cursor: pointer;
+                    display:none;
+                    right:0;
+                    bottom:0;
+                    width:50px;
+                    background-color: white;
+                    border-radius: 10% 0 0 0;
+                }
+            .product .tn{
+                transition: all 0.1s ease-in-out;
+            }
+            .product:hover .tn{
+                    height: 220px;
+            } 
+            .product:hover{
+                    font-size: 1.05em;
+            }
+            .product:hover .view{
+                    display:initial;
+            }
+            .product:hover .price{
+                font-size: 1.5em;
+            }
 `}</style>
         </>
     )

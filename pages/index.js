@@ -1,22 +1,15 @@
+import { PrismaClient } from '@prisma/client'
+
 import { useState } from 'react'
 import Link from 'next/link'
 import Head from 'next/head'
 import ProductList from '../components/ProductList'
 
-
-
 function Header({ title }) {
     return <h1>{title ? title : 'Default title'}</h1>
 }
-function getProducts() {
-    return ([
-        { name: 'Product 1', price: 100, desc: 'This is product 1' },
-        { name: 'Product 2', price: 200 },
-
-    ])
-}
-export default function index() {
-    const [products, editProducts] = useState(getProducts() || [])
+export default function index({ dbProducts }) {
+    const [products, editProducts] = useState(dbProducts || [])
     return (
         <>
             <Head>
@@ -33,4 +26,18 @@ export default function index() {
     `}</style>
         </>
     )
+}
+export const getServerSideProps = async () => {
+    const prisma = new PrismaClient()
+
+    // Connect the client
+    await prisma.$connect()
+    // ... you will write your Prisma Client queries here
+    const dbProducts = await prisma.products.findMany()
+    await prisma.$disconnect()
+    return {
+        props: {
+            dbProducts
+        }
+    }
 }
