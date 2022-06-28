@@ -1,0 +1,17 @@
+{
+  "name": "quickart",
+  "version": "0.1.0",
+  "description": "fastest e-com using React",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev"
+  },
+  "author": "modiaditya14",
+  "license": "ISC",
+  "dependencies": {
+    "mongodb": "^4.7.0",
+    "next": "^12.1.6",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  }
+}
