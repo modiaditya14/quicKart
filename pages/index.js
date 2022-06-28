@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Head from 'next/head'
 import ProductList from '../components/ProductList'
-
+import ErrorBoundary from '../components/ErrorBoundary'
 function Header({ title }) {
     return <h1>{title ? title : 'Default title'}</h1>
 }
@@ -12,18 +12,20 @@ export default function index({ dbProducts }) {
     const [products, editProducts] = useState(dbProducts || [])
     return (
         <>
-            <Head>
-                <title>QuicKart</title>
-            </Head>
-            <div>
-                <Header title="QuicKart - India's fastest E-commerce" />
-                <ProductList products={products} />
-            </div>
-            <style jsx>{`
+            <ErrorBoundary>
+                <Head>
+                    <title>QuicKart</title>
+                </Head>
+                <div>
+                    <Header title="QuicKart - India's fastest E-commerce" />
+                    <ProductList products={products} />
+                </div>
+                <style jsx>{`
                 div {       
     font-weight: bold;
       }
     `}</style>
+            </ErrorBoundary>
         </>
     )
 }
