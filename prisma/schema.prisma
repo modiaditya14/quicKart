@@ -21,3 +21,12 @@ model products {
   thumbnail          String
   title              String
 }
+
+model users {
+  id       String   @id @default(auto()) @map("_id") @db.ObjectId
+  email    String
+  name     String
+  password String
+  picture  String
+  cart     String[]
+}

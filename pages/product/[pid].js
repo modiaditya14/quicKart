@@ -1,5 +1,6 @@
 import { useRouter } from 'next/router'
 import { PrismaClient } from '@prisma/client'
+import { addToCart } from '../index'
 const Product = ({ dbProduct }) => {
     const router = useRouter()
     return (<>
@@ -11,8 +12,9 @@ const Product = ({ dbProduct }) => {
         <p>
             {dbProduct.price}<br />
             {dbProduct.description}<br />
-            {dbProduct.stock}<br />
-
+            <img className="cart"
+                onClick={() => addToCart(info.id)}
+                src="https://img.icons8.com/material/344/add-shopping-cart--v1.png" alt="Add to cart" />
         </p>
 
     </>)

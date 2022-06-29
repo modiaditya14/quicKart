@@ -1,5 +1,6 @@
 import { React } from 'react'
 import { useRouter } from 'next/router'
+import addToCart from '../pages/index'
 export default function Product({ info }) {
     const router = useRouter()
     return (
@@ -10,8 +11,8 @@ export default function Product({ info }) {
                         onClick={() => router.push(`/product/${info.id}`)}
                         src="https://img.icons8.com/material/344/visible--v1.png" alt="Click to view" />
                     <img className="cart"
-                        onClick={() => router.push(`/product/${info.id}`)}
-                        src="https://img.icons8.com/material/344/add-shopping-cart--v1.png" alt="Go to cart" />
+                        onClick={() => addToCart(info.id)}
+                        src="https://img.icons8.com/material/344/add-shopping-cart--v1.png" alt="Add to cart" />
                     <img className='tn' src={info.thumbnail} width="auto" />
                 </div>
                 {info.title}
@@ -78,4 +79,7 @@ export default function Product({ info }) {
 `}</style>
         </>
     )
+}
+export const getServerSideProps = async () => {
+
 }

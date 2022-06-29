@@ -1,19 +1,22 @@
 import { PrismaClient } from '@prisma/client'
 import { useState } from 'react'
 import { useRouter } from 'next/router'
-// import Link from 'next/link'
 import Head from 'next/head'
+
 import ProductList from '../components/ProductList'
 import ErrorBoundary from '../components/ErrorBoundary'
+import DropDown from '../components/DropDown'
+
 import { useUser } from '@auth0/nextjs-auth0'
+
 function Header({ title }) {
     return <h1>{title ? title : 'Default title'}</h1>
 }
-export default function index({ dbProducts, error }) {
+export default function index({ dbProducts }) {
+    const { user, authError, isLoading } = useUser()
     const router = useRouter()
 
-    const [products, editProducts] = useState(dbProducts || [])
-    const { user, authError, isLoading } = useUser()
+    const [products,] = useState(dbProducts || [])
 
     if (isLoading) return <div>Loading...</div>
     if (authError) return <div>{authError.message}</div>
@@ -30,8 +33,15 @@ export default function index({ dbProducts, error }) {
                         {
                             (user && (
                                 <>
-                                    <img src={user.picture} alt={user.name} />
-                                    <button onClick={() => router.push("/api/auth/logout")}>Logout</button>
+                                    <DropDown
+                                        main={
+                                            <img src={user.picture} alt={user.name} />}
+                                        items={
+                                            [
+                                                <div onClick={() => router.push("/profile")}>View Profile</div>,
+                                                <div onClick={() => router.push("/cart")}>Go to Cart</div>,
+                                                <div onClick={() => router.push("/api/auth/logout")}>Logout</div>,
+                                            ]} />
                                 </>
                             ) ||
                                 (<button onClick={() => router.push("/api/auth/login")}>Login</button>)
@@ -46,7 +56,8 @@ export default function index({ dbProducts, error }) {
     right: 0;
     top: 0;
     padding: 10px;
-
+    width: 20ch;
+    
 }
 
 #profile img {
@@ -80,6 +91,40 @@ button:hover {
             </ErrorBoundary>
         </>
     )
+}
+export const addUser = async () => {
+    const { user, authError, isLoading } = useUser()
+
+    const prisma = new PrismaClient()
+    const dbuser = await prisma.user.upsert({
+        where: { email: user.email },
+        update: {},
+        create: {
+            email: user.email,
+            name: user.name,
+            picture: user.picture,
+            cart: {}
+        }
+    })
+}
+export const addToCart = async (id) => {
+    const { user, authError, isLoading } = useUser()
+
+    const prisma = new PrismaClient()
+    await prisma.$connect()
+
+    const dbuser = await prisma.user.update({
+        where: { id: user.id },
+        data: {
+            cart: {
+                create: {
+                    id
+                }
+            }
+        }
+    })
+    await prisma.$disconnect()
+
 }
 export const getServerSideProps = async () => {
     const prisma = new PrismaClient()
