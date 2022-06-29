@@ -8,14 +8,16 @@ datasource db {
 }
 
 model products {
-  id          String   @id @default(auto()) @map("_id") @db.ObjectId
-  brand       String
-  category    String
-  description String
-  images      String[]
-  price       Int
-  rating      Float
-  stock       Int
-  thumbnail   String
-  title       String
+  id                 String   @id @default(auto()) @map("_id") @db.ObjectId
+  brand              String
+  category           String
+  description        String
+  discountPercentage Float
+  images             String[]
+  price              Int
+  /// Multiple data types found: Float: 96.7%, Int: 3.3% out of 30 sampled entries
+  rating             Float
+  stock              Int
+  thumbnail          String
+  title              String
 }
