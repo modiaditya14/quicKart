@@ -1,6 +1,6 @@
 import { useRouter } from 'next/router'
 import { PrismaClient } from '@prisma/client'
-import { addToCart } from '../index'
+import { addToCart } from '../api/dbSend'
 const Product = ({ dbProduct }) => {
     const router = useRouter()
     return (<>

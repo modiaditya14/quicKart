@@ -1,6 +1,6 @@
 import { React } from 'react'
 import { useRouter } from 'next/router'
-import addToCart from '../pages/index'
+import addToCart from '../pages/api/dbSend'
 export default function Product({ info }) {
     const router = useRouter()
     return (
@@ -24,7 +24,7 @@ export default function Product({ info }) {
                
                 .pic{
                     position: relative;
-                    width: 100%
+                    width: 100%;
                     overflow: hidden;
                     
                 }

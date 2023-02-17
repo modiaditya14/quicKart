@@ -13,44 +13,51 @@ function Header({ title }) {
     return <h1>{title ? title : 'Default title'}</h1>
 }
 export default function index({ dbProducts }) {
-    const { user, authError, isLoading } = useUser()
-    const router = useRouter()
+    try {
+        const { user, authError, isLoading } = useUser() || {}
+        const router = useRouter()
+        router.push("/api/dbSend")
+        const [products,] = useState(dbProducts || [])
 
-    const [products,] = useState(dbProducts || [])
-
-    if (isLoading) return <div>Loading...</div>
-    if (authError) return <div>{authError.message}</div>
+        if (isLoading) return <div>Loading...</div>
+        if (authError) return <div>{authError.message}</div>
 
 
-    return (
-        <>
-            <ErrorBoundary>
-                <Head>
-                    <title>QuicKart</title>
-                </Head>
-                <div>
-                    <div id="profile">
-                        {
-                            (user && (
-                                <>
-                                    <DropDown
-                                        main={
-                                            <img src={user.picture} alt={user.name} />}
-                                        items={
-                                            [
-                                                <div onClick={() => router.push("/profile")}>View Profile</div>,
-                                                <div onClick={() => router.push("/cart")}>Go to Cart</div>,
-                                                <div onClick={() => router.push("/api/auth/logout")}>Logout</div>,
-                                            ]} />
-                                </>
-                            ) ||
-                                (<button onClick={() => router.push("/api/auth/login")}>Login</button>)
-                            )}
+        return (
+            <>
+                <ErrorBoundary>
+                    <Head>
+                        <title>QuicKart</title>
+                    </Head>
+                    <div>
+                        <div id="profile">
+                            {
+                                (user && (
+                                    <>
+                                        <DropDown
+                                            main={
+                                                <img src={user.picture} alt={user.name} />}
+                                            items={
+                                                [
+                                                    <div onClick={() => {
+                                                        router.push("/profile")
+                                                    }}>View Profile</div>,
+                                                    <div onClick={() => {
+                                                        router.push("/cart")
+                                                    }}>Go to Cart</div>,
+                                                    <div onClick={() => {
+                                                        router.push("/api/auth/logout")
+                                                    }}>Logout</div>,
+                                                ]} />
+                                    </>
+                                ) ||
+                                    (<button onClick={() => router.push("/api/auth/login")}>Login</button>)
+                                )}
+                        </div>
+                        <Header title="QuicKart - India's fastest E-commerce" />
+                        <ProductList products={products} />
                     </div>
-                    <Header title="QuicKart - India's fastest E-commerce" />
-                    <ProductList products={products} />
-                </div>
-                <style jsx>{`
+                    <style jsx>{`
 #profile {
     position: absolute;
     right: 0;
@@ -88,44 +95,15 @@ button:hover {
     transition: all .4s ease-in-out;
 }
     `}</style>
-            </ErrorBoundary>
-        </>
-    )
+                </ErrorBoundary>
+            </>
+        )
+    }
+    catch (e) {
+        console.log(e)
+    }
 }
-export const addUser = async () => {
-    const { user, authError, isLoading } = useUser()
 
-    const prisma = new PrismaClient()
-    const dbuser = await prisma.user.upsert({
-        where: { email: user.email },
-        update: {},
-        create: {
-            email: user.email,
-            name: user.name,
-            picture: user.picture,
-            cart: {}
-        }
-    })
-}
-export const addToCart = async (id) => {
-    const { user, authError, isLoading } = useUser()
-
-    const prisma = new PrismaClient()
-    await prisma.$connect()
-
-    const dbuser = await prisma.user.update({
-        where: { id: user.id },
-        data: {
-            cart: {
-                create: {
-                    id
-                }
-            }
-        }
-    })
-    await prisma.$disconnect()
-
-}
 export const getServerSideProps = async () => {
     const prisma = new PrismaClient()
     // Connect the client

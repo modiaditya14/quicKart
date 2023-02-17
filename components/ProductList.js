@@ -27,7 +27,7 @@ export default function ProductList({ products }) {
                     gap:20px;
                 }
                 .price{
-                    color: red;
+                    color: darkred;
                 }
 `}</style>
         </>
