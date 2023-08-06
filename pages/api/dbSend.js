@@ -11,7 +11,7 @@ export default function dbSend({ addUser, addToCart }) {
 }
 export const getServerSideProps = async () => {
     const { user, authError, isLoading } = useUser()
-    const addUser = (user) => {
+    const addUser = async (user) => {
         console.log("adding")
 
         const prisma = new PrismaClient()
@@ -26,7 +26,7 @@ export const getServerSideProps = async () => {
             }
         })
     }
-    const addToCart = (id) => {
+    const addToCart = async (id) => {
 
         const prisma = new PrismaClient()
         await prisma.$connect()
